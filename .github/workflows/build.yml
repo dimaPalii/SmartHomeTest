@@ -1,0 +1,35 @@
+name: Build Arduino Sketch
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install arduino-cli
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install AVR core
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+
+      - name: Stage sketch
+        run: |
+          mkdir -p build_sketch/examples
+          cp examples/main.ino build_sketch/examples/examples.ino
+
+      - name: Compile sketch
+        run: |
+          arduino-cli compile --fqbn arduino:avr:uno build_sketch/examples --output-dir build
+
+      - name: Upload compiled .hex artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-hex
+          path: build/*.hex
