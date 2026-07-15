@@ -11,6 +11,7 @@ SmartHomeTest/
 ├── .github/workflows/build.yml   # CI: compiles the sketch, uploads .hex artifact
 ├── examples/main.ino             # Arduino sketch compiled by CI
 ├── led.c                         # LED program used for the base git exercise
+├── scripts/setup.sh              # Local build setup script
 └── README.md
 ```
 
